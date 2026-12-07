@@ -24,7 +24,11 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # The HTTP client. rustls with its own root certificates, so the static musl
 # build needs no system OpenSSL or certificate store.
-ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+# ureq's own `rustls` feature means aws-lc-rs since 3.6, C that does not link
+# into the static musl build, so ureq gets no provider and the plugin installs
+# ring (`rustls` below) as the process default before building its agent.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 
 [profile.release]
 # One small executable per platform, downloaded by the Store.

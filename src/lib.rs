@@ -334,6 +334,11 @@ impl RemotePlugin {
 /// The HTTP client every request goes through. An error status is an answer
 /// (the tree reports it with its code), not a failure to connect.
 fn http_agent() -> ureq::Agent {
+    // ureq has no crypto provider of its own (see Cargo.toml): install ring
+    // as the process default. Only the first call installs it. ring is
+    // deprecated for lacking post-quantum key exchange, a cost taken knowingly.
+    #[allow(deprecated)]
+    let _ = rustls::crypto::ring::default_provider().install_default();
     ureq::Agent::config_builder()
         .timeout_global(Some(REQUEST_TIMEOUT))
         .http_status_as_error(false)
