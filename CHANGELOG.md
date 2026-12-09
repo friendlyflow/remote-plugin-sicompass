@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
+- Dependencies updated.
+
 ## 0.3.2
 
 - A server's rows are shown exactly as written except its links and pictures, and a key holding a slash opens the right page.
